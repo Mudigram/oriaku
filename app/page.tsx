@@ -1,23 +1,36 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import ChoiceButton from "@/components/ChoiceButton";
 import ScreenTransition from "@/components/ScreenTransition";
 import CustomCursor from "@/components/CustomCursor";
+import LoveLetter from "@/components/LoveLetter";
 import { Heart, Music, Volume2, VolumeX, Sparkles } from "lucide-react";
 
 export default function Home() {
   const [step, setStep] = useState(1);
   const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   const [choices, setChoices] = useState({
     dayStart: "",
     activity: "",
     mood: ""
   });
   const totalSteps = 7;
+
+  useEffect(() => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.play().catch(e => console.log("Audio play failed:", e));
+      } else {
+        audioRef.current.pause();
+      }
+    }
+  }, [isPlaying]);
 
   const nextStep = () => {
     if (step < totalSteps) setStep(step + 1);
@@ -55,6 +68,14 @@ export default function Home() {
     <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-12 selection:bg-romantic-primary/10">
       <AnimatedBackground />
       <CustomCursor />
+
+      {/* Hidden Audio Element */}
+      <audio
+        ref={audioRef}
+        src="/music.mp3"
+        loop
+        preload="auto"
+      />
 
       {/* Atmospheric Controls */}
       <div className="absolute top-10 left-10 z-50 flex gap-4">
@@ -98,7 +119,10 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 3 }}
             >
-              <ChoiceButton variant="primary" onClick={nextStep}>
+              <ChoiceButton variant="primary" onClick={() => {
+                nextStep();
+                setIsPlaying(true);
+              }}>
                 Okay 😌
               </ChoiceButton>
             </motion.div>
@@ -160,28 +184,23 @@ export default function Home() {
 
         {/* SCREEN 5 - Transition */}
         {step === 5 && (
-          <div className="space-y-12">
+          <div className="space-y-8">
+
+
+            <LoveLetter isOpen={step === 5}>
+              <p className="text-xl text-romantic-text font-serif italic leading-relaxed pt-4">
+                I think that would <br /> actually be a <br />
+                <span className="text-romantic-primary font-bold">really nice day.</span>
+              </p>
+            </LoveLetter>
+
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1 }}
-              className="space-y-8"
+              transition={{ delay: 2.5 }}
+              className="pt-12"
             >
-              <h2 className="font-serif text-4xl italic text-romantic-text">Hmmm...</h2>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 1 }}
-                className="space-y-8"
-              >
-                <p className="text-2xl text-romantic-muted font-light leading-relaxed">
-                  Based on your answers... <br />
-                  <span className="italic text-romantic-primary-dark">I think that would actually be <br /> a really nice day.</span>
-                </p>
-                <div className="pt-4">
-                  <ChoiceButton variant="rose" onClick={nextStep}>Continue</ChoiceButton>
-                </div>
-              </motion.div>
+              <ChoiceButton variant="rose" onClick={nextStep}>Continue</ChoiceButton>
             </motion.div>
           </div>
         )}

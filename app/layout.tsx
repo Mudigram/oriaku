@@ -11,14 +11,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Princes Azula Will you be my Valentine? ❤️",
-  description: "A romantic experience created just for you.",
+  description: "A romantic experience created just for you by Mudi.",
   openGraph: {
     title: "Princes Azula Will you be my Valentine? ❤️",
-    description: "A romantic experience created just for you.",
+    description: "A romantic experience created just for you by Mudi.",
     type: "website",
     images: [
       {
-        url: "/og-image.png", // Fallback if they provide one later, otherwise it will use default behavior
+        url: "/og-image.jpg", // Fallback if they provide one later, otherwise it will use default behavior
         width: 1200,
         height: 630,
         alt: "Princes Azula Will you be my Valentine? ❤️",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Princes Azula Will you be my Valentine? ❤️",
-    description: "A romantic experience created just for you.",
+    description: "A romantic experience created just for you by Mudi.",
   },
 };
 
